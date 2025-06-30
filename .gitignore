@@ -1,0 +1,9 @@
+build
+app/main_program
+.idea
+*.a
+*.o
+*.so
+*.dll
+*.dylib
+*.lib
