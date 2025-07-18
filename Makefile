@@ -1,7 +1,9 @@
 # 编译器设置
 CC := gcc
+MKDIR = mkdir
+RM = rm
 CFLAGS := -Wall -Wextra -I./static_lib -I./static_lib2 -I./shared_lib
-LDFLAGS := -L. -Wl
+LDFLAGS := -L. -L./build -Wl
 
 # 目标文件
 TARGET := build/main_program
@@ -47,5 +49,5 @@ $(SHARED_LIB): $(SHARED_OBJS) $(STATIC_LIB)
 
 # 清理
 clean:
-	rm -rf build/*
-	rm -f $(TARGET) $(STATIC_LIB2) $(STATIC_LIB)  $(SHARED_LIB) $(STATIC_OBJS2) $(STATIC_OBJS)  $(SHARED_OBJS) $(APP_OBJS)
+	$(RM) -rf build/*
+	$(RM) -f $(TARGET) $(STATIC_LIB2) $(STATIC_LIB)  $(SHARED_LIB) $(STATIC_OBJS2) $(STATIC_OBJS)  $(SHARED_OBJS) $(APP_OBJS)
